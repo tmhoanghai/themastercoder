@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --animate-gradient-x: gradient-x 3s ease infinite;
+
+  @keyframes gradient-x {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 10px;
+  border: 2px solid #0d1117;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #484f58;
+}
+
+.day-mode {
+  color: #000000 !important;
+}
+
+.night-mode {
+  color: #ffffff !important;
+}
+
+/* Override Tailwind text color classes in day mode */
+.day-mode .text-white, 
+.day-mode .text-gray-400, 
+.day-mode .text-gray-300,
+.day-mode .text-gray-200,
+.day-mode .text-gray-100,
+.day-mode .text-gray-500,
+.day-mode .text-slate-400,
+.day-mode .text-zinc-400 {
+  color: #000000 !important;
+}
+
+/* Override Tailwind background classes in day mode */
+.day-mode .bg-black\/40 {
+  background-color: rgba(255, 255, 255, 0.6) !important;
+}
+.day-mode .bg-black\/60 {
+  background-color: rgba(255, 255, 255, 0.8) !important;
+}
+.day-mode .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Override Tailwind text color classes in night mode */
+.night-mode .text-black, 
+.night-mode .text-gray-800, 
+.night-mode .text-gray-900,
+.night-mode .text-slate-900,
+.night-mode .text-zinc-900 {
+  color: #ffffff !important;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Perk UI Styles */
+.perk-ornamental-container {
+  position: relative;
+  background: rgba(26, 26, 38, 0.9);
+  border: 1px solid rgba(139, 115, 85, 0.5);
+  transition: all 0.3s ease;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+.perk-ornamental-container::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.perk-ornamental-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #d4af37;
+  pointer-events: none;
+  z-index: 10;
+  filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
+}
+
+.corner-tl { top: -4px; left: -4px; border-right: 0; border-bottom: 0; }
+.corner-tr { top: -4px; right: -4px; border-left: 0; border-bottom: 0; }
+.corner-bl { bottom: -4px; left: -4px; border-right: 0; border-top: 0; }
+.corner-br { bottom: -4px; right: -4px; border-left: 0; border-top: 0; }
+
+.perk-diamond-slot {
+  width: 150px;
+  height: 150px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 20px;
+}
+
+.perk-diamond-bg {
+  position: absolute;
+  width: 85%;
+  height: 85%;
+  transform: rotate(45deg);
+  border: 2px solid rgba(139, 115, 85, 0.8);
+  background: rgba(20, 20, 30, 0.95);
+  transition: all 0.3s ease;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+}
+
+.perk-diamond-bg::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  pointer-events: none;
+}
+
+.perk-diamond-bg.active {
+  border-color: #d4af37;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.4), inset 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+.perk-diamond-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  width: 100%;
+  padding: 15px;
+  font-family: var(--font-serif);
+}
+
+.perk-diamond-corner-small {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #d4af37;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px rgba(212, 175, 55, 0.5));
+}
+
+/* Diamond corners need to be rotated or positioned differently */
+.d-corner-t { top: 8%; left: 50%; transform: translateX(-50%) rotate(45deg); border-right: 0; border-bottom: 0; }
+.d-corner-b { bottom: 8%; left: 50%; transform: translateX(-50%) rotate(45deg); border-left: 0; border-top: 0; }
+.d-corner-l { left: 8%; top: 50%; transform: translateY(-50%) rotate(45deg); border-right: 0; border-top: 0; }
+.d-corner-r { right: 8%; top: 50%; transform: translateY(-50%) rotate(45deg); border-left: 0; border-bottom: 0; }
+
